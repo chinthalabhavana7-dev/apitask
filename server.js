@@ -31,6 +31,25 @@ app.get("/tasks", (req, res) => {
     }
   );
 });
+
+
+app.get("/tasks/:id", (req, res) => {
+  db.query(
+    "SELECT * FROM todoItems WHERE ID = ?",
+    [req.params.id],
+    (err, result) => {
+      if (err) return res.send(err    );
+      if (result.length === 0) {
+        return res.status(404).json({ message: "Task not found" });
+      } else {
+        res.json(result[0]);
+      }  
+    }
+  );
+});
+
+
+
 app.post("/tasks", (req, res) => {
   const { title } = req.body;
   db.query(
